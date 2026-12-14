@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: reliefsync-api
+    env: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: DEMO_MODE
+        value: "true"
+      - key: DEFAULT_SERVICE_RADIUS_KM
+        value: "25"
+      - key: OTP_EXPIRY_MINUTES
+        value: "5"
+      - key: OTP_RESEND_COOLDOWN_SECONDS
+        value: "60"
+      - key: OTP_MAX_ATTEMPTS
+        value: "3"

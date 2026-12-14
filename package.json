@@ -1,0 +1,20 @@
+{
+  "name": "reliefsync",
+  "version": "1.0.0",
+  "description": "ReliefSync – Real-Time Crisis Aid & Volunteer Logistics Dispatcher",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "node ./node_modules/concurrently/dist/bin/concurrently.js -n API,WEB -c cyan,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "seed": "npm --prefix server run seed",
+    "build": "npm --prefix client run build",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "start": "npm --prefix server start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
